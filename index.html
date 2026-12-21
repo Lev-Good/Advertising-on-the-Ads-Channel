@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" class="scroll-smooth">
+<html lang="he" dir="rtl" translate="no" class="scroll-smooth notranslate">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="Content-Language" content="he">
     <title>הלוח Online | פרסום לעסקים ונותני שירותים</title>
     <meta name="description" content="יש לכם מה להציע? יש לנו למי להציג! מגוון אפשרויות פרסום לעסקים ונותני שירותים בלוח המודעות של הציבור החרדי - הלוח Online.">
 
@@ -53,550 +55,458 @@
             background-size: 24px 24px;
         }
 
-        /* Smooth reveal animations */
+        /* Top scroll progress bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #133463, #C59648, #A31D21);
+            z-index: 60;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Hero load staggered animations */
+        @keyframes fadeUpIn {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hero-enter {
+            opacity: 0;
+            animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.22s; }
+        .delay-300 { animation-delay: 0.34s; }
+        .delay-400 { animation-delay: 0.46s; }
+
+        /* Gentle floating animation for hero logo & blobs */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        @keyframes blobDrift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(14px, -12px) scale(1.08); }
+        }
+        .animate-blob {
+            animation: blobDrift 9s ease-in-out infinite;
+        }
+
+        /* Animated gradient sweep on primary CTA */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-20deg);
+            animation: shimmerSweep 3.8s ease-in-out infinite;
+        }
+        @keyframes shimmerSweep {
+            0%, 65% { left: -120%; }
+            100% { left: 160%; }
+        }
+
+        /* Smooth staggered scroll reveal */
         .reveal {
             opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            transform: translateY(26px) scale(0.97);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal.visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
+        }
+        .reveal-delay-1 { transition-delay: 0.06s; }
+        .reveal-delay-2 { transition-delay: 0.14s; }
+        .reveal-delay-3 { transition-delay: 0.22s; }
+        .reveal-delay-4 { transition-delay: 0.30s; }
+
+        /* Interactive 3D tilt & cursor spotlight card */
+        .interactive-card {
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .interactive-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(197, 150, 72, 0.18), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .interactive-card:hover::before {
+            opacity: 1;
+        }
+        .interactive-card .card-icon {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease;
+        }
+        .interactive-card:hover .card-icon {
+            transform: translateY(-4px) scale(1.1) rotate(-4deg);
+        }
+
+        /* Pill pop & form validation shake */
+        @keyframes pillPop {
+            0% { transform: scale(0.92); }
+            60% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+        .pill-active-pop {
+            animation: pillPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shakeX 0.38s ease-in-out;
+        }
+
+        /* Subtle pulse on form highlight when user picks a package */
+        @keyframes formHighlight {
+            0% { box-shadow: 0 0 0 0 rgba(197, 150, 72, 0.45); }
+            100% { box-shadow: 0 0 0 18px rgba(197, 150, 72, 0); }
+        }
+        .form-pulse {
+            animation: formHighlight 0.8s ease-out;
         }
 
         /* Custom focus ring for form inputs */
+        .form-input {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+        }
         .form-input:focus {
             outline: none;
             border-color: #C59648;
+            background-color: #ffffff;
             box-shadow: 0 0 0 3px rgba(197, 150, 72, 0.18);
+            transform: translateY(-1px);
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .hero-enter, .animate-float, .animate-blob, .btn-shimmer::after, .reveal {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
     </style>
 </head>
-<body class="bg-brand-surface text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-brand-gold/20 selection:text-brand-navy">
+<body translate="no" class="notranslate bg-brand-surface text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-brand-gold/20 selection:text-brand-navy">
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Confetti Canvas (for celebratory form submission) -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50" aria-hidden="true"></canvas>
 
     <!-- ==================== HEADER / NAVBAR ==================== -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
             
-            <!-- Brand Logo (Uses לוגו.png on GitHub Pages, with crisp SVG fallback for preview) -->
+            <!-- Brand Logo -->
             <a href="#top" class="flex items-center gap-3 group focus:outline-none">
                 <img 
                     src="לוגו.png" 
                     alt="הלוח Online - לוח המודעות של הציבור החרדי" 
-                    class="h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    class="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                     onerror="this.style.display='none'; document.getElementById('logo-fallback-header').classList.remove('hidden');"
                 >
-                <!-- Fallback Brand Mark if לוגו.png is not loaded -->
-                <div id="logo-fallback-header" class="hidden flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-xl border-2 border-brand-navy bg-brand-goldPale flex items-center justify-center shadow-sm">
-                        <svg class="w-7 h-7 text-brand-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <div id="logo-fallback-header" class="hidden flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl border-2 border-brand-navy bg-brand-goldPale flex items-center justify-center">
+                        <svg class="w-6 h-6 text-brand-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V19a1 1 0 001 1h12a1 1 0 001-1V9.5M9 20v-5a1 1 0 011-1h4a1 1 0 011 1v5"/>
                         </svg>
                     </div>
-                    <div class="leading-tight">
-                        <div class="flex items-baseline gap-1.5">
-                            <span class="text-2xl font-black text-brand-navy tracking-tight">הלוח</span>
-                            <span class="font-script text-2xl text-brand-crimson font-normal">Online</span>
-                        </div>
-                        <span class="block text-[11px] font-medium text-brand-navy/75">לוח המודעות של הציבור החרדי</span>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-2xl font-black text-brand-navy tracking-tight">הלוח</span>
+                        <span class="font-script text-2xl text-brand-crimson font-normal">Online</span>
                     </div>
                 </div>
             </a>
 
-            <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
-                <a href="#options" class="hover:text-brand-navy transition-colors py-2">אפשרויות פרסום</a>
-                <a href="#why-us" class="hover:text-brand-navy transition-colors py-2">למה הלוח?</a>
-                <a href="#contact-form" class="hover:text-brand-navy transition-colors py-2">יצירת קשר</a>
-            </nav>
+            <!-- Focused Header CTA -->
+            <a href="#contact-form" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-navyLight text-white text-sm sm:text-base font-bold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 active:scale-95">
+                <span>לקבלת הצעת מחיר</span>
+                <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+            </a>
+        </div>
+    </header>
 
-            <!-- Primary Header CTA -->
-            <div class="flex items-center gap-3">
-                <a href="#contact-form" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-navyLight text-white text-sm sm:text-base font-bold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 active:scale-95">
-                    <span>לקבלת הצעת מחיר</span>
-                    <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+    <!-- ==================== HERO SECTION (ULTRA-FOCUSED) ==================== -->
+    <section id="top" class="hero-pattern relative pt-10 pb-14 lg:pt-14 lg:pb-18 overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-brand-gold/15 blur-3xl animate-blob"></div>
+        <div class="pointer-events-none absolute bottom-0 -right-24 w-72 h-72 rounded-full bg-brand-navy/10 blur-3xl animate-blob" style="animation-delay: 2.5s;"></div>
+
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            <!-- Centered Logo Showcase -->
+            <div class="flex justify-center mb-6 hero-enter delay-100">
+                <img 
+                    src="לוגו.png" 
+                    alt="הלוח Online" 
+                    class="h-28 sm:h-36 w-auto object-contain drop-shadow-sm animate-float cursor-pointer transition-transform duration-300 hover:scale-105"
+                    onerror="this.style.display='none'; document.getElementById('logo-fallback-hero').classList.remove('hidden');"
+                >
+                <div id="logo-fallback-hero" class="hidden inline-flex items-baseline gap-2 bg-white px-6 py-3 rounded-2xl border border-brand-gold/30 shadow-sm animate-float">
+                    <span class="text-4xl font-black text-brand-navy">הלוח</span>
+                    <span class="font-script text-3xl text-brand-crimson">Online</span>
+                </div>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="hero-enter delay-200 text-4xl sm:text-5xl lg:text-6xl font-black text-brand-navy leading-[1.15] tracking-tight mb-4">
+                יש לכם מה להציע?
+                <span class="block text-transparent bg-clip-text bg-gradient-to-l from-brand-gold via-amber-600 to-brand-navy mt-1">
+                    יש לנו למי להציג!
+                </span>
+            </h1>
+
+            <!-- Short Focused Subheadline -->
+            <p class="hero-enter delay-300 text-xl sm:text-2xl font-bold text-slate-700 mb-8">
+                בואו נדבר על העסק שלכם
+            </p>
+
+            <!-- Primary CTA -->
+            <div class="hero-enter delay-400">
+                <a href="#contact-form" class="btn-shimmer group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-l from-brand-gold to-amber-600 hover:from-amber-600 hover:to-brand-gold text-white text-lg font-extrabold px-9 py-4 rounded-2xl shadow-gold hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.98]">
+                    <span>אשמח לקבל הצעת מחיר</span>
+                    <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-y-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/>
                     </svg>
                 </a>
             </div>
         </div>
-    </header>
-
-    <!-- ==================== HERO SECTION ==================== -->
-    <section id="top" class="hero-pattern relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
-        <!-- Subtle decorative background blurs -->
-        <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand-gold/10 blur-3xl"></div>
-        <div class="pointer-events-none absolute bottom-0 -right-24 w-80 h-80 rounded-full bg-brand-navy/5 blur-3xl"></div>
-
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                
-                <!-- Right Column: Messaging & CTA -->
-                <div class="lg:col-span-7 text-center lg:text-right">
-                    <!-- Badge -->
-                    <div class="inline-flex items-center gap-2 bg-white border border-brand-gold/40 text-brand-navy px-4 py-1.5 rounded-full text-sm font-bold shadow-sm mb-6">
-                        <span class="w-2 h-2 rounded-full bg-brand-crimson animate-pulse"></span>
-                        <span>הלוח <span class="text-brand-crimson font-extrabold">Online</span> — לוח המודעות של הציבור החרדי</span>
-                    </div>
-
-                    <!-- Main Headline -->
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-navy leading-[1.15] tracking-tight mb-5">
-                        יש לכם מה להציע?
-                        <span class="block text-transparent bg-clip-text bg-gradient-to-l from-brand-gold via-amber-600 to-brand-navy mt-1">
-                            יש לנו למי להציג!
-                        </span>
-                    </h1>
-
-                    <!-- Subheadline -->
-                    <p class="text-xl sm:text-2xl font-bold text-slate-700 mb-3">
-                        בואו נדבר על העסק שלכם
-                    </p>
-                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
-                        <strong class="text-brand-navy">גם העסק שלכם יכול להיות על הלוח!</strong>
-                        אנחנו מחברים בין עסקים ונותני שירותים איכותיים לבין אלפי גולשים ממוקדים מדי יום, עם פתרונות פרסום חכמים בהתאמה אישית מלאה.
-                    </p>
-
-                    <!-- Action Buttons -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
-                        <a href="#contact-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-l from-brand-gold to-amber-600 hover:from-amber-600 hover:to-brand-gold text-white text-lg font-extrabold px-8 py-4 rounded-2xl shadow-gold hover:shadow-xl transition-all duration-200 active:scale-[0.98]">
-                            <span>אשמח לקבל הצעת מחיר</span>
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/>
-                            </svg>
-                        </a>
-                        <a href="#options" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-brand-navy border-2 border-brand-navy/15 font-bold text-base px-7 py-4 rounded-2xl transition-all duration-200">
-                            <span>לכל אפשרויות הפרסום</span>
-                        </a>
-                    </div>
-
-                    <!-- Quick Trust Signals -->
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-sm font-medium text-slate-600">
-                        <div class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                            </svg>
-                            <span>חשיפה ממוקדת לציבור החרדי</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                            </svg>
-                            <span>התאמה אישית לתקציב</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                            </svg>
-                            <span>מענה מהיר וליווי צמוד</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Left Column: Visual Brand & Ad Placement Preview Card -->
-                <div class="lg:col-span-5">
-                    <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200/80">
-                        <!-- Top Accent Line -->
-                        <div class="absolute top-0 inset-x-8 h-1.5 bg-gradient-to-l from-brand-navy via-brand-gold to-brand-crimson rounded-b-full"></div>
-
-                        <!-- Logo Display Inside Card -->
-                        <div class="flex justify-center mb-6 pt-2">
-                            <img 
-                                src="לוגו.png" 
-                                alt="לוגו הלוח Online" 
-                                class="max-h-36 w-auto object-contain"
-                                onerror="this.style.display='none'; document.getElementById('logo-fallback-hero').classList.remove('hidden');"
-                            >
-                            <!-- Fallback Visual Logo for Preview -->
-                            <div id="logo-fallback-hero" class="hidden flex flex-col items-center text-center py-2">
-                                <div class="w-24 h-20 rounded-2xl border-[3px] border-brand-navy bg-brand-goldPale/60 flex items-center justify-center gap-2 mb-3 shadow-inner">
-                                    <svg class="w-8 h-8 text-brand-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/>
-                                    </svg>
-                                    <svg class="w-9 h-9 text-brand-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/>
-                                    </svg>
-                                </div>
-                                <div class="text-4xl font-black text-brand-navy leading-none tracking-tight">הלוח</div>
-                                <div class="text-xs font-bold text-brand-navy/80 mt-1">לוח המודעות של הציבור החרדי</div>
-                                <div class="font-script text-3xl text-brand-crimson -mt-1">Online</div>
-                            </div>
-                        </div>
-
-                        <!-- Mini Mockup of Ad Placements -->
-                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-3">
-                            <div class="flex items-center justify-between text-xs font-bold text-slate-400 px-1">
-                                <span>תצוגת חשיפה באתר</span>
-                                <span class="text-brand-gold">המקום שלך כאן</span>
-                            </div>
-                            <!-- Main Banner Mockup -->
-                            <div class="bg-gradient-to-l from-brand-navy to-brand-navyLight text-white rounded-xl p-3.5 flex items-center justify-between shadow-sm">
-                                <div>
-                                    <span class="inline-block text-[10px] font-bold bg-brand-gold text-white px-2 py-0.5 rounded-full mb-1">באנר מרכזי</span>
-                                    <p class="text-sm font-bold">העסק שלכם בראש העמוד!</p>
-                                </div>
-                                <span class="text-xs bg-white/15 px-2.5 py-1 rounded-lg font-semibold">חשיפה מירבית</span>
-                            </div>
-                            <!-- In-feed Mockup -->
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <div class="bg-white rounded-xl p-3 border border-brand-gold/40 shadow-sm">
-                                    <span class="block text-[10px] font-bold text-brand-crimson mb-0.5">בין התכנים</span>
-                                    <p class="text-xs font-bold text-brand-navy">שילוב טבעי ומושך עין</p>
-                                </div>
-                                <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
-                                    <span class="block text-[10px] font-bold text-brand-gold mb-0.5">קמפיין פניות</span>
-                                    <p class="text-xs font-bold text-brand-navy">לידים ישירות אליכם</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
     </section>
 
-    <!-- ==================== ADVERTISING OPTIONS SECTION ==================== -->
-    <section id="options" class="py-20 bg-white border-y border-slate-200/70">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- ==================== ADVERTISING OPTIONS (MINIMAL & CLICKABLE) ==================== -->
+    <section id="options" class="py-12 sm:py-16 bg-white border-y border-slate-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
             
-            <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
-                <span class="inline-block text-brand-gold font-extrabold text-sm tracking-wide uppercase mb-2">פתרונות פרסום חכמים</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-brand-navy mb-4">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <h2 class="text-2xl sm:text-3xl font-black text-brand-navy mb-2">
                     גם העסק שלכם יכול להיות על הלוח!
                 </h2>
-                <p class="text-lg text-slate-600">
+                <p class="text-base sm:text-lg text-slate-600 font-medium">
                     מגוון אפשרויות פרסום לעסקים ולנותני שירותים, בהתאמה אישית:
                 </p>
             </div>
 
-            <!-- 4 Advertising Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- 4 Clean, Focused Option Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
-                <!-- Card 1: Main Banner -->
-                <div class="reveal group relative bg-brand-surface hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-brand-gold/60 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-brand-navy/10 text-brand-navy group-hover:bg-brand-navy group-hover:text-white flex items-center justify-center mb-6 transition-colors duration-300">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h12A2.25 2.25 0 0120.25 6v3A2.25 2.25 0 0118 11.25H6A2.25 2.25 0 013.75 9V6zM3.75 15.75h16.5M3.75 19.5h10.5"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-extrabold text-brand-navy mb-3">פרסום בבאנר מרכזי</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
-                            נוכחות בולטת ומרשימה במיקומים הנצפים ביותר באתר, למיתוג חזק וזכירות מיידית אצל כל גולש.
-                        </p>
-                    </div>
-                    <button type="button" onclick="selectAdOption('פרסום בבאנר מרכזי')" class="w-full py-2.5 px-4 rounded-xl bg-white border border-slate-200 group-hover:border-brand-navy group-hover:text-brand-navy text-slate-700 font-bold text-sm transition-colors flex items-center justify-center gap-1.5">
-                        <span>לבחירת מסלול זה</span>
-                        <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                <!-- Card 1 -->
+                <button type="button" onclick="selectAdOption('פרסום בבאנר מרכזי')" class="reveal reveal-delay-1 interactive-card group text-center bg-brand-surface hover:bg-white rounded-2xl p-6 border border-slate-200/90 hover:border-brand-gold shadow-card hover:shadow-soft flex flex-col items-center justify-center gap-3 active:scale-[0.97]">
+                    <div class="card-icon w-12 h-12 rounded-xl bg-brand-navy/10 text-brand-navy group-hover:bg-brand-navy group-hover:text-white flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h12A2.25 2.25 0 0120.25 6v3A2.25 2.25 0 0118 11.25H6A2.25 2.25 0 013.75 9V6zM3.75 15.75h16.5M3.75 19.5h10.5"/>
                         </svg>
-                    </button>
-                </div>
+                    </div>
+                    <span class="text-lg font-extrabold text-brand-navy">פרסום בבאנר מרכזי</span>
+                </button>
 
-                <!-- Card 2: In-Content Ads -->
-                <div class="reveal group relative bg-brand-surface hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-brand-gold/60 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-brand-navy/10 text-brand-navy group-hover:bg-brand-navy group-hover:text-white flex items-center justify-center mb-6 transition-colors duration-300">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-extrabold text-brand-navy mb-3">פרסום בין תכני האתר</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
-                            שילוב טבעי וזורם בתוך לוח המודעות ותכני האתר, בדיוק ברגע שהגולשים מחפשים שירותים ומוצרים.
-                        </p>
-                    </div>
-                    <button type="button" onclick="selectAdOption('פרסום בין תכני האתר')" class="w-full py-2.5 px-4 rounded-xl bg-white border border-slate-200 group-hover:border-brand-navy group-hover:text-brand-navy text-slate-700 font-bold text-sm transition-colors flex items-center justify-center gap-1.5">
-                        <span>לבחירת מסלול זה</span>
-                        <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                <!-- Card 2 -->
+                <button type="button" onclick="selectAdOption('פרסום בין תכני האתר')" class="reveal reveal-delay-2 interactive-card group text-center bg-brand-surface hover:bg-white rounded-2xl p-6 border border-slate-200/90 hover:border-brand-gold shadow-card hover:shadow-soft flex flex-col items-center justify-center gap-3 active:scale-[0.97]">
+                    <div class="card-icon w-12 h-12 rounded-xl bg-brand-navy/10 text-brand-navy group-hover:bg-brand-navy group-hover:text-white flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5"/>
                         </svg>
-                    </button>
-                </div>
+                    </div>
+                    <span class="text-lg font-extrabold text-brand-navy">פרסום בין תכני האתר</span>
+                </button>
 
-                <!-- Card 3: Combined Packages (Highlighted) -->
-                <div class="reveal group relative bg-brand-navy text-white rounded-3xl p-7 border-2 border-brand-gold shadow-soft transition-all duration-300 flex flex-col justify-between lg:-translate-y-2">
-                    <span class="absolute -top-3.5 right-6 bg-brand-gold text-white text-xs font-extrabold px-3.5 py-1 rounded-full shadow-md">
-                        המשתלם ביותר
-                    </span>
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/20 text-brand-goldLight flex items-center justify-center mb-6">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-extrabold text-white mb-3">חבילות פרסום משולבות</h3>
-                        <p class="text-sm text-slate-200 leading-relaxed mb-6">
-                            שילוב מנצח של מספר אפיקי חשיפה במקביל — באנרים, מודעות ותוכן — למקסימום אפקטיביות ותמורה לתקציב.
-                        </p>
-                    </div>
-                    <button type="button" onclick="selectAdOption('חבילות פרסום משולבות')" class="w-full py-2.5 px-4 rounded-xl bg-brand-gold hover:bg-amber-600 text-white font-extrabold text-sm transition-colors shadow-md flex items-center justify-center gap-1.5">
-                        <span>לבחירת מסלול זה</span>
-                        <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                <!-- Card 3 (Highlighted) -->
+                <button type="button" onclick="selectAdOption('חבילות פרסום משולבות')" class="reveal reveal-delay-3 interactive-card group text-center bg-brand-navy hover:bg-brand-navyLight text-white rounded-2xl p-6 border-2 border-brand-gold shadow-soft flex flex-col items-center justify-center gap-3 active:scale-[0.97]">
+                    <div class="card-icon w-12 h-12 rounded-xl bg-brand-gold/20 text-brand-goldLight flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/>
                         </svg>
-                    </button>
-                </div>
+                    </div>
+                    <span class="text-lg font-extrabold text-white">חבילות פרסום משולבות</span>
+                </button>
 
-                <!-- Card 4: Lead-Focused Campaigns -->
-                <div class="reveal group relative bg-brand-surface hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-brand-gold/60 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-brand-crimson/10 text-brand-crimson group-hover:bg-brand-crimson group-hover:text-white flex items-center justify-center mb-6 transition-colors duration-300">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-extrabold text-brand-navy mb-3">קמפיינים ממוקדי פניות</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
-                            מהלכי פרסום מדויקים שמטרתם אחת: להביא אליכם לקוחות רלוונטיים ופניות איכותיות ישירות לעסק.
-                        </p>
-                    </div>
-                    <button type="button" onclick="selectAdOption('קמפיינים ממוקדי פניות')" class="w-full py-2.5 px-4 rounded-xl bg-white border border-slate-200 group-hover:border-brand-navy group-hover:text-brand-navy text-slate-700 font-bold text-sm transition-colors flex items-center justify-center gap-1.5">
-                        <span>לבחירת מסלול זה</span>
-                        <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                <!-- Card 4 -->
+                <button type="button" onclick="selectAdOption('קמפיינים ממוקדי פניות')" class="reveal reveal-delay-4 interactive-card group text-center bg-brand-surface hover:bg-white rounded-2xl p-6 border border-slate-200/90 hover:border-brand-gold shadow-card hover:shadow-soft flex flex-col items-center justify-center gap-3 active:scale-[0.97]">
+                    <div class="card-icon w-12 h-12 rounded-xl bg-brand-crimson/10 text-brand-crimson group-hover:bg-brand-crimson group-hover:text-white flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
                         </svg>
-                    </button>
-                </div>
+                    </div>
+                    <span class="text-lg font-extrabold text-brand-navy">קמפיינים ממוקדי פניות</span>
+                </button>
 
             </div>
         </div>
     </section>
 
-    <!-- ==================== WHY ADVERTISE WITH US ==================== -->
-    <section id="why-us" class="py-16 bg-brand-goldPale/50 border-b border-brand-gold/20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                <div class="reveal p-4">
-                    <div class="w-12 h-12 rounded-2xl bg-white text-brand-gold shadow-sm border border-brand-gold/20 flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-brand-navy mb-2">קהל יעד מדויק</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">הגעה ישירה לציבור החרדי שמחפש באופן אקטיבי שירותים, עסקים והזדמנויות.</p>
+    <!-- ==================== LEAD CAPTURE FORM SECTION (CENTERED & DIRECT) ==================== -->
+    <section id="contact-form" class="py-14 sm:py-20 bg-brand-surface">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6">
+            <div id="form-card" class="reveal bg-white rounded-3xl shadow-soft border border-slate-200/80 overflow-hidden">
+                
+                <!-- Compact Form Header -->
+                <div class="bg-gradient-to-l from-brand-navy to-brand-navyDark text-white px-6 py-6 sm:px-10 text-center border-b-4 border-brand-gold">
+                    <h2 class="text-2xl sm:text-3xl font-black">נשמח להכיר את העסק שלכם</h2>
                 </div>
 
-                <div class="reveal p-4">
-                    <div class="w-12 h-12 rounded-2xl bg-white text-brand-gold shadow-sm border border-brand-gold/20 flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-brand-navy mb-2">התאמה אישית מלאה</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">כל עסק הוא עולם בפני עצמו — נתאים עבורכם את הפורמט והמיקום המדויקים ביותר.</p>
-                </div>
+                <!-- Clean Form Body -->
+                <div class="p-6 sm:p-10">
+                    <form id="advertising-form" class="space-y-4" novalidate>
+                        <!-- Honeypot field to prevent spam bots -->
+                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
-                <div class="reveal p-4">
-                    <div class="w-12 h-12 rounded-2xl bg-white text-brand-gold shadow-sm border border-brand-gold/20 flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-extrabold text-brand-navy mb-2">עלייה מהירה לאוויר</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">תהליך פשוט, קצר ומקצועי — משאירים פרטים, סוגרים חבילה וכבר מתחילים לקבל חשיפה.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== LEAD CAPTURE FORM SECTION ==================== -->
-    <section id="contact-form" class="py-20 lg:py-24 bg-brand-surface relative">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-[2rem] shadow-soft border border-slate-200/80 overflow-hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-12">
-                    
-                    <!-- Right Side Info Panel (Navy) -->
-                    <div class="lg:col-span-5 bg-gradient-to-br from-brand-navy via-brand-navy to-brand-navyDark text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
-                        <!-- Subtle decorative circle -->
-                        <div class="pointer-events-none absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-brand-gold/15 blur-2xl"></div>
-
-                        <div class="relative z-10">
-                            <span class="inline-block bg-brand-gold/20 text-brand-goldLight text-xs font-bold px-3 py-1 rounded-full mb-4">
-                                בואו נדבר על העסק שלכם
-                            </span>
-                            <h2 class="text-3xl font-black leading-tight mb-4">
-                                נשמח להכיר את העסק שלכם
-                            </h2>
-                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
-                                השאירו את הפרטים בטופס וצוות הפרסום של <strong class="text-white">הלוח Online</strong> יחזור אליכם עם הצעת מחיר אטרקטיבית המותאמת בדיוק לצרכים שלכם.
-                            </p>
-
-                            <!-- Highlights List -->
-                            <ul class="space-y-4 text-sm text-slate-200">
-                                <li class="flex items-start gap-3">
-                                    <span class="w-6 h-6 rounded-full bg-brand-gold/20 text-brand-goldLight flex items-center justify-center flex-shrink-0 mt-0.5">✓</span>
-                                    <span>ייעוץ ראשוני ללא עלות וללא התחייבות</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-6 h-6 rounded-full bg-brand-gold/20 text-brand-goldLight flex items-center justify-center flex-shrink-0 mt-0.5">✓</span>
-                                    <span>מגוון מסלולים גמישים לכל גודל עסק</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="w-6 h-6 rounded-full bg-brand-gold/20 text-brand-goldLight flex items-center justify-center flex-shrink-0 mt-0.5">✓</span>
-                                    <span>מענה אישי ומהיר ישירות למייל או לטלפון</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="relative z-10 mt-10 pt-6 border-t border-white/10 text-xs text-slate-300 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-brand-goldLight flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
-                            </svg>
-                            <span>הפרטים שלכם נשמרים בדיסקרטיות מלאה ומשמשים ליצירת קשר בלבד.</span>
-                        </div>
-                    </div>
-
-                    <!-- Left Side Form Panel -->
-                    <div class="lg:col-span-7 p-8 sm:p-10">
-                        <form id="advertising-form" class="space-y-5" novalidate>
-                            <!-- Honeypot field to prevent spam bots -->
-                            <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <!-- Full Name -->
-                                <div>
-                                    <label for="fullName" class="block text-sm font-bold text-brand-navy mb-1.5">
-                                        שם מלא <span class="text-brand-crimson">*</span>
-                                    </label>
-                                    <input 
-                                        type="text" 
-                                        id="fullName" 
-                                        name="שם_מלא" 
-                                        required 
-                                        placeholder="ישראל ישראלי"
-                                        class="form-input w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-800 placeholder-slate-400 transition-all"
-                                    >
-                                </div>
-
-                                <!-- Business Name -->
-                                <div>
-                                    <label for="businessName" class="block text-sm font-bold text-brand-navy mb-1.5">
-                                        שם העסק <span class="text-brand-crimson">*</span>
-                                    </label>
-                                    <input 
-                                        type="text" 
-                                        id="businessName" 
-                                        name="שם_העסק" 
-                                        required 
-                                        placeholder="שם העסק או השירות"
-                                        class="form-input w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-800 placeholder-slate-400 transition-all"
-                                    >
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <!-- Phone -->
-                                <div>
-                                    <label for="phone" class="block text-sm font-bold text-brand-navy mb-1.5">
-                                        טלפון <span class="text-brand-crimson">*</span>
-                                    </label>
-                                    <input 
-                                        type="tel" 
-                                        id="phone" 
-                                        name="טלפון" 
-                                        required 
-                                        dir="ltr"
-                                        placeholder="050-0000000"
-                                        class="form-input w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-800 placeholder-slate-400 text-right transition-all"
-                                    >
-                                </div>
-
-                                <!-- Email -->
-                                <div>
-                                    <label for="email" class="block text-sm font-bold text-brand-navy mb-1.5">
-                                        כתובת מייל <span class="text-brand-crimson">*</span>
-                                    </label>
-                                    <input 
-                                        type="email" 
-                                        id="email" 
-                                        name="כתובת_מייל" 
-                                        required 
-                                        dir="ltr"
-                                        placeholder="name@example.com"
-                                        class="form-input w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-800 placeholder-slate-400 text-right transition-all"
-                                    >
-                                </div>
-                            </div>
-
-                            <!-- Optional Ad Package Quick Selector -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Full Name -->
                             <div>
-                                <label class="block text-sm font-bold text-brand-navy mb-2">
-                                    אפשרות פרסום מועדפת (לא חובה)
+                                <label for="fullName" class="block text-sm font-bold text-brand-navy mb-1.5">
+                                    שם מלא <span class="text-brand-crimson">*</span>
                                 </label>
-                                <div class="flex flex-wrap gap-2" id="package-pills">
-                                    <button type="button" data-value="פרסום בבאנר מרכזי" class="pill-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 text-slate-600 hover:border-brand-gold transition-all">באנר מרכזי</button>
-                                    <button type="button" data-value="פרסום בין תכני האתר" class="pill-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 text-slate-600 hover:border-brand-gold transition-all">בין תכני האתר</button>
-                                    <button type="button" data-value="חבילות פרסום משולבות" class="pill-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 text-slate-600 hover:border-brand-gold transition-all">חבילה משולבת</button>
-                                    <button type="button" data-value="קמפיינים ממוקדי פניות" class="pill-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 text-slate-600 hover:border-brand-gold transition-all">קמפיין ממוקד פניות</button>
-                                </div>
-                                <input type="hidden" id="selectedPackage" name="מסלול_מועדף" value="טרם נבחר">
-                            </div>
-
-                            <!-- What would you like to advertise -->
-                            <div>
-                                <label for="message" class="block text-sm font-bold text-brand-navy mb-1.5">
-                                    מה תרצו לפרסם? <span class="text-brand-crimson">*</span>
-                                </label>
-                                <textarea 
-                                    id="message" 
-                                    name="מה_תרצו_לפרסם" 
-                                    rows="4" 
+                                <input 
+                                    type="text" 
+                                    id="fullName" 
+                                    name="שם_מלא" 
                                     required 
-                                    placeholder="ספרו לנו בקצרה על העסק, המוצר או השירות שתרצו לקדם..."
-                                    class="form-input w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-800 placeholder-slate-400 transition-all resize-y"
-                                ></textarea>
+                                    placeholder="ישראל ישראלי"
+                                    class="form-input w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-800 placeholder-slate-400 transition-all"
+                                >
                             </div>
 
-                            <!-- Status / Error Message Box (Replaces alert()) -->
-                            <div id="form-status" class="hidden rounded-xl p-4 text-sm font-semibold"></div>
+                            <!-- Business Name -->
+                            <div>
+                                <label for="businessName" class="block text-sm font-bold text-brand-navy mb-1.5">
+                                    שם העסק <span class="text-brand-crimson">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="businessName" 
+                                    name="שם_העסק" 
+                                    required 
+                                    placeholder="שם העסק"
+                                    class="form-input w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-800 placeholder-slate-400 transition-all"
+                                >
+                            </div>
+                        </div>
 
-                            <!-- Submit Button -->
-                            <button 
-                                type="submit" 
-                                id="submit-btn"
-                                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-brand-navy to-brand-navyLight hover:from-brand-navyLight hover:to-brand-navy text-white text-lg font-extrabold shadow-lg hover:shadow-xl transition-all duration-200 active:scale-[0.99] flex items-center justify-center gap-2.5"
-                            >
-                                <span id="submit-btn-text">אשמח לקבל הצעת מחיר</span>
-                                <svg id="submit-btn-icon" class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
-                                </svg>
-                                <!-- Loading Spinner (hidden by default) -->
-                                <svg id="submit-spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                </svg>
-                            </button>
-                        </form>
-                    </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Phone -->
+                            <div>
+                                <label for="phone" class="block text-sm font-bold text-brand-navy mb-1.5">
+                                    טלפון <span class="text-brand-crimson">*</span>
+                                </label>
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    name="טלפון" 
+                                    required 
+                                    dir="ltr"
+                                    placeholder="050-0000000"
+                                    class="form-input w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-800 placeholder-slate-400 text-right transition-all"
+                                >
+                            </div>
 
+                            <!-- Email -->
+                            <div>
+                                <label for="email" class="block text-sm font-bold text-brand-navy mb-1.5">
+                                    כתובת מייל <span class="text-brand-crimson">*</span>
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="כתובת_מייל" 
+                                    required 
+                                    dir="ltr"
+                                    placeholder="name@example.com"
+                                    class="form-input w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-800 placeholder-slate-400 text-right transition-all"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Compact Ad Option Pills -->
+                        <div>
+                            <label class="block text-sm font-bold text-brand-navy mb-2">
+                                מסלול מועדף
+                            </label>
+                            <div class="flex flex-wrap gap-2" id="package-pills">
+                                <button type="button" data-value="פרסום בבאנר מרכזי" class="pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 text-slate-600 hover:border-brand-gold transition-all">באנר מרכזי</button>
+                                <button type="button" data-value="פרסום בין תכני האתר" class="pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 text-slate-600 hover:border-brand-gold transition-all">בין תכני האתר</button>
+                                <button type="button" data-value="חבילות פרסום משולבות" class="pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 text-slate-600 hover:border-brand-gold transition-all">חבילה משולבת</button>
+                                <button type="button" data-value="קמפיינים ממוקדי פניות" class="pill-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 text-slate-600 hover:border-brand-gold transition-all">קמפיין ממוקד פניות</button>
+                            </div>
+                            <input type="hidden" id="selectedPackage" name="מסלול_מועדף" value="טרם נבחר">
+                        </div>
+
+                        <!-- What would you like to advertise -->
+                        <div>
+                            <label for="message" class="block text-sm font-bold text-brand-navy mb-1.5">
+                                מה תרצו לפרסם? <span class="text-brand-crimson">*</span>
+                            </label>
+                            <textarea 
+                                id="message" 
+                                name="מה_תרצו_לפרסם" 
+                                rows="3" 
+                                required 
+                                placeholder="ספרו בקצרה מה תרצו לפרסם..."
+                                class="form-input w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-800 placeholder-slate-400 transition-all resize-y"
+                            ></textarea>
+                        </div>
+
+                        <!-- Status / Error Message Box -->
+                        <div id="form-status" class="hidden rounded-xl p-4 text-sm font-semibold"></div>
+
+                        <!-- Submit Button -->
+                        <button 
+                            type="submit" 
+                            id="submit-btn"
+                            class="btn-shimmer group w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-brand-navy to-brand-navyLight hover:from-brand-navyLight hover:to-brand-navy text-white text-lg font-extrabold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2.5"
+                        >
+                            <span id="submit-btn-text">אשמח לקבל הצעת מחיר</span>
+                            <svg id="submit-btn-icon" class="w-5 h-5 rtl:rotate-180 transition-transform duration-200 group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+                            </svg>
+                            <svg id="submit-spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </form>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-brand-navyDark text-slate-300 py-10 border-t border-white/10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="text-center sm:text-right">
-                <div class="flex items-baseline justify-center sm:justify-start gap-1.5">
-                    <span class="text-xl font-black text-white">הלוח</span>
-                    <span class="font-script text-2xl text-brand-goldLight">Online</span>
-                </div>
-                <p class="text-xs text-slate-400 mt-0.5">לוח המודעות של הציבור החרדי</p>
-            </div>
-
-            <p class="text-xs text-slate-400 text-center">
-                © <span id="current-year"></span> הלוח Online. כל הזכויות שמורות.
-            </p>
-
-            <a href="#top" class="text-xs font-bold text-brand-goldLight hover:text-white transition-colors flex items-center gap-1">
-                <span>חזרה למעלה</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/>
-                </svg>
-            </a>
+    <!-- ==================== MINIMAL FOOTER ==================== -->
+    <footer class="bg-brand-navyDark text-slate-400 py-6 border-t border-white/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-xs">
+            © <span id="current-year"></span> הלוח Online — לוח המודעות של הציבור החרדי.
         </div>
     </footer>
 
@@ -621,6 +531,97 @@
         // Set dynamic footer year
         document.getElementById('current-year').textContent = new Date().getFullYear();
 
+        // ==================== SCROLL PROGRESS BAR ====================
+        const scrollProgressBar = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            scrollProgressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        }, { passive: true });
+
+        // ==================== INTERACTIVE 3D TILT & SPOTLIGHT CARDS ====================
+        const interactiveCards = document.querySelectorAll('.interactive-card');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!prefersReducedMotion) {
+            interactiveCards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    // Subtle 3D tilt angles
+                    const rotateX = ((y - centerY) / centerY) * -6;
+                    const rotateY = ((x - centerX) / centerX) * 6;
+
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                    card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                });
+            });
+        }
+
+        // ==================== CELEBRATORY CONFETTI BURST ====================
+        function launchConfetti() {
+            if (prefersReducedMotion) return;
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#133463', '#C59648', '#DFB974', '#A31D21', '#1E4985'];
+            const particles = Array.from({ length: 75 }, () => ({
+                x: canvas.width / 2 + (Math.random() - 0.5) * 160,
+                y: canvas.height * 0.55,
+                vx: (Math.random() - 0.5) * 12,
+                vy: Math.random() * -12 - 5,
+                size: Math.random() * 7 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rotation: Math.random() * 360,
+                vRot: (Math.random() - 0.5) * 10,
+                opacity: 1
+            }));
+
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.32; // gravity
+                    p.vx *= 0.985;
+                    p.rotation += p.vRot;
+                    if (frame > 45) p.opacity -= 0.02;
+
+                    if (p.opacity > 0 && p.y < canvas.height + 20) {
+                        active = true;
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, p.opacity);
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                        ctx.restore();
+                    }
+                });
+                frame++;
+                if (active && frame < 140) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
         // ==================== SCROLL REVEAL ANIMATION ====================
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -640,8 +641,9 @@
         function setActivePill(packageName) {
             selectedPackageInput.value = packageName;
             pillButtons.forEach(btn => {
+                btn.classList.remove('pill-active-pop');
                 if (btn.dataset.value === packageName) {
-                    btn.classList.add('bg-brand-navy', 'text-white', 'border-brand-navy', 'shadow-sm');
+                    btn.classList.add('bg-brand-navy', 'text-white', 'border-brand-navy', 'shadow-sm', 'pill-active-pop');
                     btn.classList.remove('text-slate-600', 'border-slate-300');
                 } else {
                     btn.classList.remove('bg-brand-navy', 'text-white', 'border-brand-navy', 'shadow-sm');
@@ -667,7 +669,13 @@
         function selectAdOption(optionName) {
             setActivePill(optionName);
             const contactSection = document.getElementById('contact-form');
+            const formCard = document.getElementById('form-card');
             contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            formCard.classList.remove('form-pulse');
+            void formCard.offsetWidth; // trigger reflow for repeated clicks
+            formCard.classList.add('form-pulse');
+
             setTimeout(() => {
                 document.getElementById('fullName').focus();
             }, 600);
@@ -725,12 +733,20 @@
             // Basic client-side validation
             if (!fullName || !businessName || !phone || !email || !message) {
                 showStatus('error', 'אנא מלאו את כל שדות החובה המסומנים בכוכבית (*).');
+                const formCard = document.getElementById('form-card');
+                formCard.classList.remove('animate-shake');
+                void formCard.offsetWidth;
+                formCard.classList.add('animate-shake');
                 return;
             }
 
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(email)) {
                 showStatus('error', 'אנא הזינו כתובת מייל תקינה.');
+                const formCard = document.getElementById('form-card');
+                formCard.classList.remove('animate-shake');
+                void formCard.offsetWidth;
+                formCard.classList.add('animate-shake');
                 return;
             }
 
@@ -788,6 +804,7 @@
                 const result = await response.json();
 
                 if (response.ok && (result.success === true || result.success === "true")) {
+                    launchConfetti();
                     showStatus(
                         'success',
                         '<strong>תודה רבה! פנייתכם התקבלה בהצלחה.</strong><br>נציג מטעם הלוח Online יחזור אליכם בהקדם עם הצעת מחיר מותאמת אישית.'
